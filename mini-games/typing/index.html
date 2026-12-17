@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#09121f">
+    <title>Typing</title>
+    <link rel="stylesheet" href="../assets/site.css">
+    <script src="./typing.js" defer></script>
+</head>
+<body>
+    <main class="shell typing-page">
+        <nav class="game-nav" aria-label="Навигация">
+            <a class="back-link" href="../index.html"><span aria-hidden="true">←</span> Мини-игры</a>
+        </nav>
+
+        <h1>Typing</h1>
+        <p class="intro">Введи пароль с учётом регистра.</p>
+
+        <form class="typing-panel" id="typing-form" novalidate>
+            <div class="field-header">
+                <span id="password-label" class="field-label">Пароль</span>
+                <button class="reset-button" id="reset-password" type="button" disabled>Новый пароль</button>
+            </div>
+            <div class="password-display" id="password-display" aria-labelledby="password-label">
+                <code id="target-password" dir="ltr" draggable="false">—</code>
+            </div>
+
+            <div class="field-header answer-header">
+                <label for="password-input" class="field-label">Твой ввод</label>
+                <span class="char-count" id="char-count">0 / 20</span>
+            </div>
+            <input
+                class="password-input" id="password-input" type="text" maxlength="20" dir="ltr"
+                autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"
+                enterkeyhint="done" aria-describedby="char-count feedback" disabled
+            >
+
+            <div class="game-actions">
+                <button class="submit-button" id="check-password" type="submit" disabled>Проверить</button>
+                <p class="feedback" id="feedback" role="status"></p>
+            </div>
+            <noscript><p>Для игры нужен JavaScript.</p></noscript>
+        </form>
+    </main>
+</body>
+</html>
