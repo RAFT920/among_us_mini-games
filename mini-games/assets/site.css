@@ -262,8 +262,20 @@ button:disabled {
     color: #ffa3a3;
 }
 
-.feedback[data-state="success"] {
+.typing-completion {
+    width: min(calc(100% - 2rem), 24rem);
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 1.125rem;
+    background: var(--surface);
     color: var(--accent);
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    font-weight: 700;
+    text-align: center;
+}
+
+.typing-completion::backdrop {
+    background: #09121fcc;
 }
 
 @media (hover: hover) {
