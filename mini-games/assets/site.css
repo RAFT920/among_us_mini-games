@@ -162,6 +162,11 @@ button:disabled {
     font-weight: 650;
 }
 
+.player-id-label {
+    display: block;
+    margin-bottom: .4rem;
+}
+
 .reset-button {
     min-height: 2.75rem;
     border: 0;

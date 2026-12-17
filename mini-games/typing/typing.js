@@ -40,19 +40,35 @@ function showFeedback(text, state = "") {
 function updateCount() {
     const typedLength = input.value.length;
     characterCount.textContent = `${typedLength} / ${passwordLength}`;
-    submitButton.disabled = input.readOnly || typedLength !== passwordLength;
+    submitButton.disabled = input.disabled || input.readOnly || typedLength !== passwordLength;
 }
 
-function startGame() {
-    password = generatePassword();
-    target.textContent = password;
+async function startGame() {
+    password = null;
+    target.textContent = "—";
     input.value = "";
-    input.disabled = false;
+    input.disabled = true;
     input.readOnly = false;
     input.removeAttribute("aria-invalid");
-    resetButton.disabled = false;
+    resetButton.disabled = true;
     showFeedback("");
     updateCount();
+
+    try {
+        if (typingSession && typingApiUrl) {
+            const challenge = await sendTypingRequest("challenge");
+            password = challenge.password;
+        } else {
+            password = generatePassword();
+        }
+        target.textContent = password;
+        input.disabled = false;
+    } catch (error) {
+        showFeedback(error.message, "error");
+    } finally {
+        resetButton.disabled = false;
+        updateCount();
+    }
 }
 
 function preventCopyFromDisplay(event) {
@@ -93,21 +109,32 @@ input.addEventListener("input", () => {
     updateCount();
 });
 
-resetButton.addEventListener("click", () => {
-    startGame();
+resetButton.addEventListener("click", async () => {
+    await startGame();
     input.focus();
 });
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
-    if (input.readOnly || input.value.length !== passwordLength) {
+    if (input.disabled || input.readOnly || input.value.length !== passwordLength) {
         return;
     }
 
     if (input.value === password) {
+        if (typingSession && typingApiUrl) {
+            try {
+                sessionStorage.setItem(typingCompletionKey, JSON.stringify({
+                    session: typingSession,
+                    password: input.value,
+                }));
+            } catch {
+                showFeedback("Не удалось сохранить результат. Открой игру снова из бота.", "error");
+                return;
+            }
+        }
         input.readOnly = true;
         updateCount();
-        showFeedback("Пароль введён верно.", "success");
+        window.location.assign(typingPageUrl("./player-id.html"));
     } else {
         input.setAttribute("aria-invalid", "true");
         showFeedback("Пароль не совпадает. Проверь символы и регистр.", "error");
